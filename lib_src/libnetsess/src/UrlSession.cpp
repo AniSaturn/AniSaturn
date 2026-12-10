@@ -56,6 +56,10 @@ namespace network {
 		_easy_handle.setOpt(curlpp::options::HttpHeader(_default_headers));
 	}
 
+	void UrlSession::set_accept_encoding(const std::string& encoding) {
+		curl_easy_setopt(_easy_handle.getHandle(), CURLOPT_ACCEPT_ENCODING, encoding.c_str());
+	}
+
 	void UrlSession::add_default_header(const std::string& header) {
 		_default_headers.push_back(header);
 	}
