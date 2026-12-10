@@ -13,7 +13,7 @@ on:
         required: true
         default: '1'
         type: string
-        
+
 
 jobs:
   build:
@@ -29,9 +29,9 @@ jobs:
         run: |
           COMMIT_HASH=$(git rev-parse --short=8 HEAD)
           echo "commit_hash=$COMMIT_HASH" >> $GITHUB_OUTPUT
-          
+
           VERSION="${{ github.event.inputs.version_short }}_($COMMIT_HASH)"
-          
+
           echo "final_version=$VERSION" >> $GITHUB_OUTPUT
           echo "Project version: $VERSION"
 
@@ -67,13 +67,12 @@ jobs:
 
       - name: Ad-hoc sign
         run: |
-          run: |
-            APP_PATH="${{ steps.locate.outputs.app_path }}"
+        	APP_PATH="${{ steps.locate.outputs.app_path }}"
             find "$APP_PATH" -type f \( -perm +111 -o -name "*.dylib" \) -exec codesign --force --sign - {} \;
             find "$APP_PATH/Frameworks" -type d -name "*.framework" -exec codesign --force --sign - {} \; 2>/dev/null || true
             codesign --force --sign - "$APP_PATH"
             codesign -dv "$APP_PATH"
-                
+
       - name: Package IPA
         run: |
           mkdir -p Payload
@@ -86,7 +85,7 @@ jobs:
           name: AniSaturn.ipa
           path: AniSaturn.ipa
           retention-days: 7
-      
+
       -   name: Build metadata
           id: metadata
           run: |
