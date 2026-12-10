@@ -26,8 +26,8 @@ namespace network {
 		void enable_redirects(const bool value, const long max);
 		void set_verbose(const bool value);
 		void set_timeout(const long value);
-		void set_default_headers(const std::list<std::string>& headers);
 		void set_accept_encoding(const std::string& encoding);
+		void set_default_headers(const std::list<std::string>& headers);
 		void add_default_header(const std::string& header);
 		void set_cookie_file(const std::string& filename);
 

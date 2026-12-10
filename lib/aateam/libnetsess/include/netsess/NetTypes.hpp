@@ -55,4 +55,3 @@ namespace network {
 	/* This class must contain pointer and auto delete them */
 	using MultipartForms = curlpp::Forms;
 };
-
